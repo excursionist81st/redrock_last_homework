@@ -34,7 +34,7 @@ func Submission_Count(id uint) (count int64, err error) {
 	if submission_db == nil {
 		return -1, errors.New("数据库未连接")
 	}
-	result := submission_db.Model(&model.Submission{}).Where("id = ?", id).Count(&count)
+	result := submission_db.Model(&model.Submission{}).Where("homework_id = ?", id).Count(&count)
 	if result.Error != nil {
 		err = result.Error
 		return -1, err
@@ -42,10 +42,11 @@ func Submission_Count(id uint) (count int64, err error) {
 	return count, nil
 }
 func MySubmission(h_id uint, s_id uint64) (submission *model.Submission, err error) {
+	submission = &model.Submission{}
 	if submission_db == nil {
 		return nil, errors.New("数据库未连接")
 	}
-	result := submission_db.Where("student_id = ?&&homework_id=?", s_id, h_id).Find(submission)
+	result := submission_db.Where("student_id = ? AND homework_id=?", s_id, h_id).Find(submission)
 	if result.Error != nil {
 		return nil, result.Error
 	}
@@ -55,7 +56,7 @@ func MySubmission_Return(my *model.MySubmission) (submissions *[]model.HK, err e
 	if submission_db == nil {
 		return nil, errors.New("数据库未连接")
 	}
-	result := homework_db.Offset((my.Page-1)*my.Page_Size).Limit(my.Page_Size).Where("student_id = ?", my.Student_ID).Find(&submissions).Count(&my.Total)
+	result := submission_db.Offset((my.Page-1)*my.Page_Size).Limit(my.Page_Size).Where("student_id = ?", my.Student_ID).Find(&submissions).Count(&my.Total)
 	if result.Error != nil {
 		return nil, result.Error
 	}
@@ -65,7 +66,7 @@ func All_Submission(my *model.Allsubmission) (submissions *[]model.Alllist, err 
 	if submission_db == nil {
 		return nil, errors.New("数据库未连接")
 	}
-	result := homework_db.Offset((my.Page-1)*my.Page_Size).Limit(my.Page_Size).Where("id = ?", (*my.List)[0].ID).Find(&submissions).Count(&my.Total)
+	result := submission_db.Offset((my.Page-1)*my.Page_Size).Limit(my.Page_Size).Where("homework_id = ?", (*my.List)[0].ID).Find(&submissions).Count(&my.Total)
 	if result.Error != nil {
 		return nil, result.Error
 	}
@@ -124,7 +125,9 @@ func GetDepartment_ByID(id uint) (department string, err error) {
 	if submission_db == nil {
 		return "", errors.New("数据库未连接")
 	}
-	result := submission_db.Where("id = ?", id).Find(&department)
+	var sub model.Homework
+	result := submission_db.Where("id = ?", id).Find(&sub)
+	department = sub.Department
 	if result.Error != nil {
 		return "", result.Error
 	}

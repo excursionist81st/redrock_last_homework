@@ -14,14 +14,14 @@ func Submission_Post(AT string, Submission *model.Submission) (resp model.Respon
 	defer utils.Glo.Unlock()
 	AT = utils.StripBearer(AT)
 	at, err := middleware_token.AT_Verify(AT)
-	if at.Role != "student" {
-		return utils.Error_Make("37104", errors.New("仅学生可以提交"))
-	}
 	if err != nil {
 		if err == errors.New("数据库未连接") {
 			return utils.Error_Make("31100", err)
 		}
 		return utils.Error_Make("33100", err)
+	}
+	if at.Role != "student" {
+		return utils.Error_Make("37104", errors.New("仅学生可以提交"))
 	}
 	user, err := dao.GetUser_Info(at.Username)
 	Submission.Student_ID = at.UserID
@@ -50,11 +50,11 @@ func MySubmissions_List(AT string, my *model.MySubmission) (resp model.Response)
 	utils.Glo.Lock()
 	defer utils.Glo.Unlock()
 	at, err := middleware_token.AT_Verify(AT)
-	if at.Role != "student" {
-		return utils.Error_Make("37204", errors.New("仅学生可以获取"))
-	}
 	if err != nil {
 		return utils.Error_Make("33200", err)
+	}
+	if at.Role != "student" {
+		return utils.Error_Make("37204", errors.New("仅学生可以获取"))
 	}
 	my.List, err = dao.MySubmission_Return(my)
 	if err != nil {

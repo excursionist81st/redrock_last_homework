@@ -40,7 +40,7 @@ func Login_Check(login *model.Login) (logger *model.User, err error) {
 		return nil, errors.New("数据库未连接")
 	}
 	result := user_db.Where("username=?", login.Username).First(&logger)
-	if result.Error != nil || utils.VerifyPasswordByBcrypt(login.Password, logger.Password) {
+	if result.Error != nil || !utils.VerifyPasswordByBcrypt(login.Password, logger.Password) {
 		return nil, errors.New("用户名或密码错误")
 	}
 	return logger, nil
@@ -70,6 +70,7 @@ func GetUser_Info_ByID(userid uint64) (user *model.User, err error) {
 	if user_db == nil {
 		return nil, errors.New("数据库未连接")
 	}
+	user = &model.User{}
 	result := user_db.Where("id=?", userid).First(user)
 	if result.Error != nil {
 		return user, result.Error

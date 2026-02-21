@@ -46,7 +46,7 @@ func Homework_Info_Get(ID uint, homework *model.HomeworkInfo) (err error) {
 	if homework_db == nil {
 		return errors.New("数据库未连接")
 	}
-	err = homework_db.Where("student_id = ?", ID).First(&homework).Error
+	err = homework_db.Where("student_id = ?", ID).First(homework).Error
 	if err != nil {
 		return err
 	}
@@ -56,7 +56,7 @@ func Homework_Update(HU *model.Homework_Update, department string) error {
 	if homework_db == nil {
 		return errors.New("数据库未连接")
 	}
-	result := homework_db.Model(&model.Homework{}).Where("id = ?&&department=?", HU.ID, department).Updates(model.Homework{
+	result := homework_db.Model(&model.Homework{}).Where("id = ? AND department=?", HU.ID, department).Updates(model.Homework{
 		Title:       HU.Title,
 		Description: HU.Description,
 		Deadline:    HU.Deadline,
@@ -71,7 +71,7 @@ func Homework_Delete(ID uint, department string) error {
 	if homework_db == nil {
 		return errors.New("数据库未连接")
 	}
-	result := homework_db.Where("id = ?&&department=?", ID, department).Delete(&model.Homework{})
+	result := homework_db.Where("id = ? AND department=?", ID, department).Delete(&model.Homework{})
 	if result.Error != nil {
 		return result.Error
 	}

@@ -114,6 +114,9 @@ func Homework_Update(AT string, HU *model.Homework_Update) (resp model.Response)
 		return utils.Error_Make("27400", errors.New("只有管理员可以修改"))
 	}
 	user, err := dao.GetUser_Info(at.Username)
+	if err != nil {
+		return utils.Error_Make("28404", err)
+	}
 	err = dao.Homework_Update(HU, user.Department)
 	if err != nil {
 		if err == errors.New("数据库未连接") {
@@ -134,6 +137,9 @@ func Homework_Delete(AT string, ID uint) (resp model.Response) {
 		return utils.Error_Make("27500", errors.New("只有管理员可以修改"))
 	}
 	user, err := dao.GetUser_Info(at.Username)
+	if err != nil {
+		return utils.Error_Make("28504", err)
+	}
 	err = dao.Homework_Delete(ID, user.Department)
 	if err != nil {
 		if err == errors.New("数据库未连接") {

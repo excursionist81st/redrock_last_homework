@@ -17,11 +17,11 @@ type Customclaims struct {
 }
 type RefreshToken struct {
 	ID        uint      `gorm:"primaryKey" json:"id"`
-	UserID    uint64    ` json:"user_id"`
-	Token     string    ` json:"token"`
+	UserID    uint64    `json:"user_id"`
+	Token     string    `json:"token"`
 	ExpiresAt time.Time `json:"expires_at"`
-	Notbefore time.Time ` json:"not_before"`
-	IssuedAt  time.Time ` json:"issued_at"`
+	Notbefore time.Time `json:"not_before"`
+	IssuedAt  time.Time `json:"issued_at"`
 }
 
 func (RefreshToken) TableName() string {

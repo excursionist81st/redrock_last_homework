@@ -40,7 +40,6 @@ func User_Login(login *model.Login) (AT string, RT string, logger *model.User, r
 
 func Token_Refresh(RT string) (AT string, resp model.Response) {
 	var err error
-	AT = utils.StripBearer(AT)
 	RT = utils.StripBearer(RT)
 	var (
 		RToken *model.Customclaims

@@ -12,8 +12,8 @@ import (
 )
 
 var (
-	accessSecret  = []byte("yuanshenqidong")
-	refreshSecret = []byte("yuanshenqidong")
+	accessSecret  = []byte("yuancixing")
+	refreshSecret = []byte("zhongdiqunxing")
 	issuer        = "demo.jwt.singlefile"
 	accessTTL     = 15 * time.Minute
 	refreshTTL    = 7 * 24 * time.Hour

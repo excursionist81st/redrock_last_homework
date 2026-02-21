@@ -62,4 +62,11 @@ homework部分
 查询作业详情	GET	/homework/info/{id}	路径参数 id，结构体（筛选条件）	成功：返回作业详情；失败：对应错误码
 更新作业	PUT	/homework/update/{id}	路径参数 id，结构体（待更新字段：标题、截止时间等）	成功：返回更新后的作业 ID、标题等；失败：对应错误码
 删除作业	DELETE	/homework/delete/{id}	路径参数 id
+submission部分
+提交作业	POST	/submission/post	结构体（学生 ID、作业 ID、提交时间、是否迟交等）	成功：返回学生 ID、作业 ID、是否迟交等；失败：对应错误码
+我的提交列表	GET	/submission/mylist	结构体（分页、筛选条件）	成功：返回我的提交列表；失败：对应错误码
+全部提交列表	GET	/submission/alllist/{id}	路径参数（作业 ID），结构体（分页、筛选条件）	成功：返回全部提交列表；失败：对应错误码
+批阅提交	PUT	/submission/review/{id}	路径参数（提交 ID），结构体（批阅内容、分数等）	成功：返回批阅信息；失败：对应错误码
+标记优秀提交	PUT	/submission/excellent/{id}	路径参数（提交 ID），结构体（优秀标记状态）	成功：返回标记后的信息；失败：对应错误码
+优秀提交列表	GET	/submission/excellent/list	结构体（分页、筛选条件）
 

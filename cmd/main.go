@@ -17,7 +17,7 @@ func main() {
 	if err := dao.Init_userDB(); err != nil {
 		hlog.Fatal("初始化user数据库失败: ", err)
 	}
-	defer dao.Close_RTDB()
+	defer dao.Close_UserDB()
 	if err := dao.Init_RTDB(); err != nil {
 		hlog.Fatal("初始化refresh_token数据库失败: ", err)
 	}
