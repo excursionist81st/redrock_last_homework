@@ -46,8 +46,11 @@ func MySubmission(h_id uint, s_id uint64) (submission *model.Submission, err err
 	if submission_db == nil {
 		return nil, errors.New("数据库未连接")
 	}
-	result := submission_db.Where("student_id = ? AND homework_id=?", s_id, h_id).Find(submission)
+	result := submission_db.Where("student_id = ? AND homework_id=?", s_id, h_id).First(submission)
 	if result.Error != nil {
+		if result.Error == gorm.ErrRecordNotFound {
+			return nil, nil
+		}
 		return nil, result.Error
 	}
 	return submission, nil
